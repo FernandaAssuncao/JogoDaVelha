@@ -10,7 +10,7 @@ from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 api_key = os.getenv("API_KEY")
-modelo = ChatGroq(model="llama-3.3-70b-versatile", api_key=api_key)
+modelo = ChatGroq(model="openai/gpt-oss-20b", api_key=api_key)
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )

@@ -1,4 +1,6 @@
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report
 import customtkinter as ctk
 import os
 import joblib
@@ -15,7 +17,7 @@ class Matematica:
     def __init__(self):
         self.modelo = RandomForestClassifier(n_estimators=100, max_depth=14, random_state=42)
         self.primo_ou_nao = False
-        self.verificar()
+        self.__salvar_modelo()
 
     def __treinar_ia(self):
         x = []
@@ -25,7 +27,17 @@ class Matematica:
             x.append(pistas)
             d = [i for i in range(c, 0, -1) if c % i == 0]
             y.append(1 if len(d) == 2 else 0)
-        self.modelo.fit(x, y)
+        x_treino, x_test, y_treino, y_test = train_test_split(x, y,
+                                                              test_size=0.2,
+                                                              random_state=42,
+                                                              stratify=y)
+        self.modelo.fit(x_treino, y_treino)
+        previsoes = self.modelo.predict(x_test)
+        print(f'Accuracy: {accuracy_score(y_test, previsoes):.4f}')
+        print(f'Precision: {precision_score(y_test, previsoes):.4f}')
+        print(f'Recall: {recall_score(y_test, previsoes):.4f}')
+        print(f'F1 score {f1_score(y_test, previsoes):.4f}')
+        print(f'Classification report {classification_report(y_test, previsoes)}')
 
     def prever(self, numero):
         pistas = [self.__gerar_pistas(numero)]

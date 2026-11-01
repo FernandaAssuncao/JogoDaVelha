@@ -20,7 +20,7 @@ if __name__ == '__main__':
 
     load_dotenv()
     api_key = os.getenv("API_KEY_RPG")
-    modelo = ChatGroq(model="llama-3.1-8b-instant", api_key = api_key)
+    modelo = ChatGroq(model="openai/gpt-oss-20b", api_key = api_key)
     prompt_sugestao = ChatPromptTemplate.from_messages(
         [
             ('system', (

@@ -9,7 +9,7 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 load_dotenv()
 api_key = os.getenv('API_KEY')
 
-modelo = ChatGroq(model="llama-3.1-8b-instant", api_key=api_key)
+modelo = ChatGroq(model="openai/gpt-oss-20b", api_key=api_key)
 
 prompt_sugestao = ChatPromptTemplate.from_messages(
     [
@@ -49,4 +49,3 @@ for pergunta in lista_perguntas:
     )
     print('Usuario: ', pergunta)
     print('IA', resposta)
-

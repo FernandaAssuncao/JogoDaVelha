@@ -42,7 +42,7 @@ prompt_cultura = PromptTemplate(
 )
 
 
-modelo = ChatGroq(model="llama-3.1-8b-instant", api_key=api_key)
+modelo = ChatGroq(model="openai/gpt-oss-20b", api_key=api_key)
 cadeia1 = prompt_cidade | modelo | parseador_destino
 cadeia2 = prompt_restaurantes | modelo | parseador_restaurantes
 cadeia3 = prompt_cultura | modelo | StrOutputParser()

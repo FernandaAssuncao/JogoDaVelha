@@ -10,7 +10,7 @@ import os
 
 load_dotenv()
 api_key = os.getenv('API_KEY')
-modelo = ChatGroq(model="llama-3.3-70b-versatile", api_key=api_key)
+modelo = ChatGroq(model="openai/gpt-oss-20b", api_key=api_key)
 prompt_consultor_pria = ChatPromptTemplate.from_messages(
     [
         ('system', 'Apresente-se como Sra Praia. Você é uma especialista em viagens com destinos para a praia'),

@@ -48,7 +48,7 @@ class Personagem(ABC):
 
 
 class Guerreiro(Personagem):
-    def __init__(self, nome, vida=50):
+    def __init__(self, nome, vida):
         super().__init__(nome, vida)
         self.vida_total = vida
         self.golpes = ['soco', 'chute', 'golpe de machado', 'pulo giratorio']
