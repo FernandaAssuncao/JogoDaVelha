@@ -1,7 +1,5 @@
-
 import nltk
 import pandas as pd
-
 from nltk.corpus import stopwords
 from nltk.stem import RSLPStemmer
 from sklearn.model_selection import train_test_split
